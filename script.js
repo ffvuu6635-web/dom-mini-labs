@@ -1,130 +1,194 @@
-// ========================================================
-// JavaScript DOM Manipulation Lab - 40 Mini Exercises
-// ========================================================
-
-// 🟩 PART 1: Selecting and Styling Elements (1–10)
-
-// 1️⃣ Change text color of heading with id="title" to red.
-
-
-// 2️⃣ Change background color of all <p> elements to lightgray.
-
-
-// 3️⃣ Change heading text (#title) to "Welcome to the DOM Lab!".
-
-
-// 4️⃣ Add a solid black border to all <div> elements.
-
-
-// 5️⃣ Increase font size of the first <h1> to 36px.
-
-
-// 6️⃣ Change text color of elements with class="highlight" to blue.
-
-
-// 7️⃣ Add CSS class "active" to the first <div>.
-
-
-// 8️⃣ Change the <body> background color to lightblue.
-
-
-// 9️⃣ Set the font family of all <p> elements to Arial.
-
-
-// 🔟 Change the image source of #sampleImage.
-
-
-// 🟦 PART 2: Creating and Appending Elements (11–20)
-
-// 1️⃣1️⃣ Create a new <p> and append it to the <body>.
-
-
-// 1️⃣2️⃣ Create a new <li> and add it to the existing <ul>.
-
-
-// 1️⃣3️⃣ Create a <button> labeled "Click Me!" and append it to a <div>.
-
-
-// 1️⃣4️⃣ Create <h2> dynamically and insert it before the first <p>.
-
-
-// 1️⃣5️⃣ Create an image and set width and height.
-
-
-// 1️⃣6️⃣ Add 3 new <li> items using a loop.
-
-
-// 1️⃣7️⃣ Create a <div> with class "card" and text inside.
-
-
-// 1️⃣8️⃣ Append a paragraph containing your name.
-
-
-// 1️⃣9️⃣ Add a <span>[Edited]</span> inside every <p>.
-
-
-// 2️⃣0️⃣ Remove the last child of <ul>.
-
-
-// 🟨 PART 3: Event Handling (21–30)
-
-// 2️⃣1️⃣ Add click event that shows an alert.
-
-
-// 2️⃣2️⃣ Change background color of a <div> when clicked.
-
-
-// 2️⃣3️⃣ When hovering over <p>, make it bold.
-
-
-// 2️⃣4️⃣ When mouse leaves paragraph, remove bold style.
-
-
-// 2️⃣5️⃣ Add button to hide the image.
-
-
-// 2️⃣6️⃣ Add button to show the image again.
-
-
-// 2️⃣7️⃣ Create a counter button that increases with each click.
-
-
-// 2️⃣8️⃣ Display entered text from an input when button clicked.
-
-
-// 2️⃣9️⃣ Change background color randomly when a button is clicked.
-
-
-// 3️⃣0️⃣ Display which key is pressed.
-
-
-// 🟧 PART 4: Modifying and Traversing DOM (31–40)
-
-// 3️⃣1️⃣ Change text of the first <li>.
-
-
-// 3️⃣2️⃣ Get input value when button clicked.
-
-
-// 3️⃣3️⃣ Count number of <p> and alert the count.
-
-
-// 3️⃣4️⃣ Remove all <p> elements.
-
-
-// 3️⃣5️⃣ Replace existing <h2> with new one.
-
-
-// 3️⃣6️⃣ Add CSS class 'highlighted' to all <li>.
-
-
-// 3️⃣7️⃣ Toggle a CSS class on <div> when clicked.
-
-
-// 3️⃣8️⃣ Clone an existing element and append copy.
-
-
-// 3️⃣9️⃣ Scroll smoothly to bottom when button clicked.
-
-
-// 4️⃣0️⃣ Build list dynamically using innerHTML from an array.
+// ====================
+// DOM Mini Labs - All 40 (corrected)
+// ====================
+
+// Part 1 (1-10)
+const heading = document.querySelector('h1');
+if (heading) heading.style.color = 'blue';
+
+document.body.style.backgroundColor = '#f8f9fa';
+
+const paragraph = document.querySelector('p');
+if (paragraph) paragraph.textContent = 'This paragraph text was changed using JavaScript!';
+
+if (paragraph) {
+  paragraph.style.border = '2px solid black';
+  paragraph.style.padding = '10px';
+}
+
+if (heading) heading.style.fontSize = '40px';
+
+if (paragraph) paragraph.classList.add('highlight');
+
+const allParagraphs = document.querySelectorAll('p');
+allParagraphs.forEach(p => p.style.color = 'green');
+
+if (paragraph) paragraph.style.display = 'none';
+if (paragraph) paragraph.style.display = 'block';
+
+if (heading) heading.textContent = 'Part 1: Selecting and Styling Elements ✅';
+
+// Part 2 (11-20)
+// 11
+const div = document.createElement('div');
+div.textContent = 'This is a new div element';
+document.body.appendChild(div);
+
+// 12
+const ul = document.createElement('ul');
+document.body.appendChild(ul);
+
+// 13
+const li = document.createElement('li');
+li.textContent = 'First item';
+ul.appendChild(li);
+
+// 14
+for (let i = 1; i <= 3; i++) {
+  const liItem = document.createElement('li');
+  liItem.textContent = 'List item ${i}';
+  ul.appendChild(liItem);
+}
+
+// 15
+const img = document.createElement('img');
+img.src = 'https://placekitten.com/200/200';
+img.alt = 'Cute kitten';
+document.body.appendChild(img);
+
+// 16
+const btn = document.createElement('button');
+btn.textContent = 'Click Me';
+document.body.appendChild(btn);
+
+// 17
+const link = document.createElement('a');
+link.href = 'https://www.google.com';
+link.textContent = 'Go to Google';
+link.target = '_blank';
+document.body.appendChild(link);
+
+// 18
+const subHeading = document.createElement('h2');
+subHeading.textContent = 'Subheading created by JS';
+document.body.appendChild(subHeading);
+
+// 19
+const newPara = document.createElement('p');
+newPara.textContent = 'New paragraph created dynamically!';
+document.body.appendChild(newPara);
+
+// 20
+newPara.remove();
+
+// Part 3 (21-30)
+// 21 & 22
+btn.addEventListener('click', () => {
+  alert('Button clicked!');
+  document.body.style.backgroundColor = 'lightblue';
+});
+
+// 23
+if (heading) {
+  heading.addEventListener('mouseover', () => {
+    heading.textContent = 'Mouse is over me!';
+  });
+  heading.addEventListener('mouseout', () => {
+    heading.textContent = 'Mouse left!';
+  });
+}
+
+// 24
+document.addEventListener('keydown', (e) => {
+  console.log('You pressed: ${e.key}');
+});
+
+// 25
+const input = document.createElement('input');
+input.placeholder = 'Type something...';
+document.body.appendChild(input);
+
+// 26
+input.addEventListener('input', () => {
+  console.log(input.value);
+});
+
+// 27
+const addButton = document.createElement('button');
+addButton.textContent = 'Add Paragraph';
+document.body.appendChild(addButton);
+
+addButton.addEventListener('click', () => {
+  const p = document.createElement('p');
+  p.textContent = 'New paragraph added!';
+  document.body.appendChild(p);
+});
+
+// 28
+if (heading) {
+  heading.addEventListener('dblclick', () => {
+    heading.style.color = 'red';
+  });
+}
+
+// 29
+img.addEventListener('mouseenter', () => {
+  img.style.border = '3px solid orange';
+});
+img.addEventListener('mouseleave', () => {
+  img.style.border = 'none';
+});
+
+// 30
+const delButton = document.createElement('button');
+delButton.textContent = 'Delete Last Paragraph';
+document.body.appendChild(delButton);
+
+delButton.addEventListener('click', () => {
+  const allP = document.querySelectorAll('p');
+  if (allP.length > 0) {
+    allP[allP.length - 1].remove();
+  }
+});
+
+// Part 4 (31-40)
+// 31
+img.src = 'https://placebear.com/200/200';
+
+// 32
+const listItems = document.querySelectorAll('li');
+listItems.forEach((liElem, i) => {
+  liElem.textContent = 'Updated item ${i + 1}';
+});
+
+// 33
+if (li) console.log(li.parentElement);
+
+// 34
+console.log(ul.children);
+
+// 35
+console.log(li.nextElementSibling);
+
+// 36
+if (listItems[1]) console.log(listItems[1].previousElementSibling);
+
+// 37
+const clonedBtn = btn.cloneNode(true);
+document.body.appendChild(clonedBtn);
+
+// 38
+listItems.forEach(item => item.classList.add('list-group-item'));
+
+// 39
+document.querySelectorAll('*').forEach(el => {
+  el.style.fontFamily = 'Arial';
+});
+
+// 40
+const clearBtn = document.createElement('button');
+clearBtn.textContent = 'Clear Page';
+document.body.appendChild(clearBtn);
+clearBtn.addEventListener('click', () => {
+  document.body.innerHTML = '<h1>All content cleared!</h1>';
+});
